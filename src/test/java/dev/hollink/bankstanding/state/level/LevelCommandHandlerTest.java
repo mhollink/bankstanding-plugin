@@ -2,6 +2,8 @@ package dev.hollink.bankstanding.state.level;
 
 import dev.hollink.bankstanding.domain.BankstandingLevel;
 import java.util.concurrent.ScheduledExecutorService;
+
+import lombok.SneakyThrows;
 import net.runelite.api.Client;
 import net.runelite.api.MessageNode;
 import net.runelite.api.Player;
@@ -11,6 +13,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import static dev.hollink.bankstanding.state.level.LevelCommandHandler.KC_NAME;
+import static org.mockito.ArgumentMatchers.charThat;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.contains;
 import static org.mockito.Mockito.mock;
@@ -31,7 +35,8 @@ public class LevelCommandHandlerTest
 	private ChatMessage mockChatMessage;
 	private MessageNode mockMessageNode;
 
-	@Before
+	@SneakyThrows
+    @Before
 	public void setUp()
 	{
 		mockClient = mock(Client.class);
@@ -49,6 +54,8 @@ public class LevelCommandHandlerTest
 		mockPlayer = mock(Player.class);
 		when(mockPlayer.getName()).thenReturn("TestPlayer");
 		when(mockClient.getLocalPlayer()).thenReturn(mockPlayer);
+
+		when(mockChatClient.get(mockPlayer.getName(), KC_NAME, Integer.class)).thenReturn(99_000);
 	}
 
 	@Test
